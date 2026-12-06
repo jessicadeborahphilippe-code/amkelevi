@@ -1,0 +1,4 @@
+/packs/*
+  Cache-Control: public, max-age=86400
+/stickers/*
+  Cache-Control: public, max-age=604800
