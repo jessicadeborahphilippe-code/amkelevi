@@ -73,7 +73,9 @@ a{color:inherit}
   <div class="wrap">
     <div class="top">
       <span class="bsd" lang="he">בס״ד</span>
-      <nav class="views" aria-label="Pages">
+      <button type="button" class="mnu" id="mnuB" aria-expanded="false" aria-controls="mnuP"><span aria-hidden="true">☰</span> <span id="mnuT">Menu</span></button>
+      <nav class="views" id="mnuP" aria-label="Pages">
+        <a href="#accueil" data-v="accueil" id="vHo">Accueil</a>
         <a href="#emouna" data-v="emouna" data-i="vE">Emouna</a>
         <a href="#temoignages" data-v="temoignages" data-i="vT">Témoignages</a>
         <a href="#blesses" data-v="blesses" data-i="vB">Les grands de la génération (les blessés de la guerre)</a>
@@ -438,6 +440,13 @@ q.addEventListener('input',()=>{clearTimeout(q._t);q._t=setTimeout(run,450)});ad
 <p class="lead" id="bmL"></p>
 <nav class="bm-toc" id="bmToc" aria-label="Chapitres"></nav>
 <div id="bmBody" lang="fr" dir="ltr"></div>
+</div></section>
+</div>
+
+<div id="v-home" hidden>
+<section class="band" aria-labelledby="hoT"><div class="wrap">
+<h2 class="sec" id="hoT"></h2><div id="hoP" class="hoP"></div>
+<h3 id="hoS" class="hoS"></h3><div id="hoG" class="hoG"></div>
 </div></section>
 </div>
 
@@ -1119,6 +1128,7 @@ const card=x=>{const d=x[L],u=UI[L];const lk=x.l.length?`<div class="src"><span>
 const draw=()=>{try{tabL()}catch(e){}const w=norm(q.value.trim());const X=T.filter(x=>(f==='all'?(TM==='soldat'?x.k==='soldat':x.k!=='soldat'):f.startsWith('b-')?(x.k==='soldat'&&bCat(x)===f):x.k===f)&&(!w||norm([x.fr.n,x.he.n,x[L].s,x.t,x[L].m.join(' ')].join(' ')).includes(w)));grid.innerHTML=X.map(card).join('');empty.hidden=X.length>0;count.textContent=X.length+' '+(X.length>1?UI[L].n2:UI[L].n1)};
 const drawRes=()=>{$('res').innerHTML=R.map(r=>`<div class="r"><h3>${esc(r[L][0])}</h3><p>${esc(r[L][1])}</p><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.a)}</a></div>`).join('')};
 const HERO={
+accueil:{img:"emouna",fr:["Bienvenue","Un peuple qui se lève comme un lion. Les voix du 7 octobre et de la guerre, en trois langues."],he:["ברוכים הבאים","עם שקם כלביא. הקולות של 7 באוקטובר ושל המלחמה, בשלוש שפות."],en:["Welcome","A people rising like a lion. The voices of October 7 and the war, in three languages."]},
 podcast:{img:"emouna",fr:["Podcast Gadolei Hador","Nos géants racontent leur rencontre avec Hachem."],he:["פודקאסט גדולי הדור","הענקים שלנו מספרים על המפגש שלהם עם הקב״ה."],en:["Gadolei Hador podcast","Our giants tell of their encounter with God."]},
 emouna:{fr:["Emouna","Dans le noir des tunnels et des abris, ils ont parlé à Dieu. Voici ce qu'ils ont trouvé."],he:["אמונה","בחושך של המנהרות והממ״דים הם דיברו עם הקב״ה. הנה מה שמצאו."],en:["Emunah","In the dark of tunnels and shelters, they spoke to God. This is what they found."]},
 temoignages:{fr:["Témoignages","Ils ont été enlevés à Gaza ou ont survécu au Nova. Depuis, ils racontent, avec leurs propres mots."],he:["עדויות","הם נחטפו לעזה או שרדו את הנובה. מאז הם מספרים, במילים שלהם."],en:["Testimonies","They were taken to Gaza or survived Nova. Since then, they tell their story in their own words."]},
@@ -1147,8 +1157,13 @@ function bCat(x){const t=(x.t+' '+x.fr.n).toLowerCase();if(/défilé|fashion/.te
 function applySV(){const l=SV==='list';$('lstW').hidden=!l;$('count').hidden=!l;$('bkW').hidden=SV!=='livres';const h=location.hash.slice(1);$('resBand').hidden=!(h==='temoignages'&&SV==='aide');document.querySelectorAll('[data-st]').forEach(t=>t.setAttribute('aria-pressed',t.dataset.st===SV));if(!l)document.querySelectorAll('[data-f]').forEach(t=>t.setAttribute('aria-pressed','false'))}
 const ZU=[['golani',/golani|גולני/i],['givati',/givati|גבעתי/i],['para',/parachut|paratroop|צנחנים|tsanhanim|202nd|101st|890/i],['nahal',/nahal|נח״ל|נחל/i],['kfir',/kfir|כפיר|netzah/i],['blind',/blind|armou?r|tank|שריון|טנק/i],['genie',/génie|engineer|הנדסה|yahalom/i],['spec',/sayeret|maglan|duvdevan|shaldag|egoz|matkal|commando|shayetet|oketz|rimon/i],['pol',/police|משטרה|border|frontières|כיתת כוננות|security squad|sécurité/i]];
 function zUnit(p){if(p._u)return p._u;const t=JSON.stringify(p.i||'')+' '+(p.w?p.w.fr+' '+p.w.en:'');const m=ZU.find(u=>u[1].test(t));return p._u=m?m[0]:'x'}
-const route=()=>{const h=location.hash.slice(1);let v=['temoignages','blesses','zikaron','memoire','merci','chansons','mitsva','acteurs','boomim','podcast','don','art','torah','mentions'].includes(h)?h:'emouna';const mem=v==='memoire';if(mem)v='zikaron';
-$('v-emouna').hidden=v!=='emouna';$('v-tem').hidden=!(v==='temoignages'||v==='blesses');$('v-zik').hidden=v!=='zikaron';$('v-mem').hidden=v!=='zikaron'||ZP!=='mem';try{$('zList').hidden=ZP==='mem'}catch(e){}$('v-mit').hidden=v!=='mitsva';$('v-mer').hidden=v!=='merci';$('v-chan').hidden=v!=='chansons';$('v-boom').hidden=v!=='boomim';$('v-pod').hidden=v!=='podcast';$('v-act').hidden=v!=='acteurs';$('v-don').hidden=v!=='don';$('v-art').hidden=v!=='art';$('v-torah').hidden=v!=='torah';$('v-leg').hidden=v!=='mentions';if(mem)ZP='mem';$('resBand').hidden=v!=='temoignages'||SV!=='aide';try{drawHero(mem?'zikaron':v)}catch(e){}
+const HOMET={fr:{t:"Bienvenue sur Am KeLavi",nav:"Accueil",menu:"Menu",srch:"Rechercher",close:"Fermer le menu",pg:"Les pages du site",p:["« Voici un peuple qui se lève comme un lion » (Bamidbar 23:24). Ce site rassemble, en français, en hébreu et en anglais, les voix du 7 octobre et de la guerre : ex-otages, rescapés, soldats blessés, familles, et tous ceux qui se sont levés.","Chaque histoire est racontée avec les mots de ceux qui l'ont vécue, et renvoie à sa source. Choisissez une page ci-dessous ; le bouton ☰ Menu, en haut, permet d'y revenir à tout moment."]},
+he:{t:"ברוכים הבאים לעם כלביא",nav:"דף הבית",menu:"תפריט",srch:"חיפוש",close:"סגירת התפריט",pg:"עמודי האתר",p:["״הֶן עָם כְּלָבִיא יָקוּם״ (במדבר כג, כד). האתר הזה אוסף, בעברית, בצרפתית ובאנגלית, את הקולות של 7 באוקטובר ושל המלחמה: חטופים ששבו, ניצולים, פצועי צה״ל, משפחות, וכל מי שקם.","כל סיפור מסופר במילים של מי שחווה אותו, ומפנה למקור. בחרו עמוד למטה; כפתור ☰ תפריט, למעלה, מחזיר לכאן בכל רגע."]},
+en:{t:"Welcome to Am KeLavi",nav:"Home",menu:"Menu",srch:"Search",close:"Close the menu",pg:"The pages of the site",p:["“Behold, a people that rises up like a lion” (Numbers 23:24). In English, Hebrew and French, this site gathers the voices of October 7 and the war: returned hostages, survivors, wounded soldiers, families, and everyone who stood up.","Each story is told in the words of those who lived it, and links to its source. Choose a page below; the ☰ Menu button at the top brings you back at any time."]}};
+function drawHome(){const T=HOMET[L]||HOMET.fr;try{$('vHo').textContent=T.nav;$('mnuT').textContent=T.menu;$('mnuB').setAttribute('aria-label',T.menu);if(window._mnuLab)_mnuLab()}catch(e){}const g=$('hoG');if(!g||$('v-home').hidden)return;$('hoT').textContent=T.t;$('hoS').textContent=T.pg;$('hoP').innerHTML=T.p.map(x=>'<p>'+esc(x)+'</p>').join('');
+g.innerHTML=[...document.querySelectorAll('.views a[data-v]')].filter(a=>a.dataset.v!=='accueil'&&!a.hidden).map(a=>{const v=a.dataset.v,h=HERO[v],d=h?(h[L]||h.fr):null;return `<a class="hoC" href="#${v}"><img src="hero/t/${h?(h.img||v):'emouna'}.jpg" alt="" loading="lazy" decoding="async"><span><b>${esc(a.textContent.trim())}</b>${d?`<small>${esc(d[1])}</small>`:''}</span></a>`}).join('')}
+const route=()=>{const h=location.hash.slice(1);let v=['temoignages','blesses','zikaron','memoire','merci','chansons','mitsva','acteurs','boomim','podcast','don','art','torah','mentions','emouna'].includes(h)?h:'accueil';const mem=v==='memoire';if(mem)v='zikaron';
+$('v-emouna').hidden=v!=='emouna';try{$('v-home').hidden=v!=='accueil';drawHome()}catch(e){}$('v-tem').hidden=!(v==='temoignages'||v==='blesses');$('v-zik').hidden=v!=='zikaron';$('v-mem').hidden=v!=='zikaron'||ZP!=='mem';try{$('zList').hidden=ZP==='mem'}catch(e){}$('v-mit').hidden=v!=='mitsva';$('v-mer').hidden=v!=='merci';$('v-chan').hidden=v!=='chansons';$('v-boom').hidden=v!=='boomim';$('v-pod').hidden=v!=='podcast';$('v-act').hidden=v!=='acteurs';$('v-don').hidden=v!=='don';$('v-art').hidden=v!=='art';$('v-torah').hidden=v!=='torah';$('v-leg').hidden=v!=='mentions';if(mem)ZP='mem';$('resBand').hidden=v!=='temoignages'||SV!=='aide';try{drawHero(mem?'zikaron':v)}catch(e){}
 if(v==='temoignages'||v==='blesses'){const nt=v==='blesses'?'soldat':'civ';if(nt!==TM){TM=nt;f='all';SV='list';document.querySelectorAll('[data-f]').forEach(t=>t.setAttribute('aria-pressed',t.dataset.f==='all'));}
 document.querySelectorAll('[data-f="otage"],[data-f="nova"]').forEach(t=>t.hidden=TM==='soldat');document.querySelectorAll('.bt').forEach(t=>t.hidden=TM!=='soldat');document.querySelector('[data-st="aide"]').hidden=TM==='soldat';applySV();const rb=$('rehabBox');rb.hidden=TM!=='soldat';if(TM==='soldat')$('rehabTop').appendChild(rb);$('sec1').hidden=TM==='soldat';draw()}
 document.querySelectorAll('.views a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(mem)setTimeout(()=>$('v-mem').scrollIntoView(),50);try{drawSG()}catch(e){}try{drawPR(v)}catch(e){}};
@@ -1539,10 +1554,10 @@ const a=$('prA');if(p.msb){a.href=$('msbA').href;a.textContent=MSB.a[L];a.hidden
 const y=$('prYt');if(p.yt){if(y.dataset.s!==p.yt+L){y.dataset.s=p.yt+L;y.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+p.yt+'" title="Mi Sheberach" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><p class="msbt" style="font-size:14px;margin-top:6px">'+({fr:"Chanté par le ’hazan Shai Abramson, ’hazan principal de Tsahal, avec la chorale d’enfants Pirhei Israël de Givat Shmuel.",he:"בביצוע החזן הראשי של צה״ל, סא״ל שי אברמסון, ומקהלת הילדים ״פרחי ישראל״ מגבעת שמואל.",en:"Sung by Lt. Col. Shai Abramson, chief cantor of the IDF, with the Pirchei Israel children's choir of Givat Shmuel."})[L]+'</p>'}y.hidden=false}else y.hidden=true;
 const au=$('prAu');if(!p.au){au.hidden=true;try{au.pause()}catch(e){}}else if(au.dataset.s!==p.au){au.dataset.s=p.au;au.hidden=true;au.onloadedmetadata=()=>au.hidden=false;au.onerror=()=>au.hidden=true;au.src=p.au;au.preload='metadata';au.load()}};
 const drawMSB=()=>{$('msbT').textContent=MSB.t[L];$('msbL').textContent=MSB.l[L];$('msbV').textContent=MSB.v[L];$('msbV').hidden=!MSB.v[L];$('msbA').textContent=MSB.a[L]};
-const setLang=l=>{L=l;const u=UI[l];document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';document.title=u.title;
+const setLang=l=>{L=l;setTimeout(()=>{try{drawHome()}catch(e){}},0);const u=UI[l];document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';document.title=u.title;
  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=u[e.dataset.i]});q.placeholder=u.q;
  document.querySelectorAll('.lg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- try{localStorage.setItem('v7lang',l)}catch(e){}zq.placeholder=u.zQ;draw();drawRes();(()=>{try{drawPR(document.querySelector('.views a[aria-current]')?.dataset.v||'emouna')}catch(e){}})();drawEm();drawZ();drawMem();drawBooks();drawMitsva();drawHes();drawMus();drawMer();drawSG();drawBoom();drawMSB();try{const h=location.hash.slice(1);drawHero(h==='memoire'?'zikaron':(HERO[h]?h:'emouna'))}catch(e){}};
+ try{localStorage.setItem('v7lang',l)}catch(e){}zq.placeholder=u.zQ;draw();drawRes();(()=>{try{drawPR(document.querySelector('.views a[aria-current]')?.dataset.v||'emouna')}catch(e){}})();drawEm();drawZ();drawMem();drawBooks();drawMitsva();drawHes();drawMus();drawMer();drawSG();drawBoom();drawMSB();try{const h=location.hash.slice(1);drawHero(h==='memoire'?'zikaron':(HERO[h]?h:'accueil'))}catch(e){}};
 document.querySelectorAll('.lg').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{SV=b.dataset.st;applySV()}));document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;SV='list';applySV();document.querySelectorAll('[data-f]').forEach(t=>t.setAttribute('aria-pressed',t===b));draw()}));
 q.addEventListener('input',draw);
@@ -1554,7 +1569,7 @@ en:{open:"Am KeLavi radio",title:"Am KeLavi radio",prev:"Previous song",next:"Ne
 var rdI=0,rdP=null,rdReady=false,rdOn=false,rdFail=false,rdT=null;
 const rdB=document.createElement('button');rdB.type='button';rdB.id='rdB';rdB.textContent='📻';
 const rdW=document.createElement('div');rdW.id='rdW';rdW.hidden=true;
-rdW.innerHTML='<div class="rdh"><b id="rdTi"></b><button type="button" id="rdX">✕</button></div><div class="rdv"><div id="rdY"></div><p id="rdOff" hidden></p></div><div class="rdn" lang="he" dir="rtl"><b id="rdS"></b><span id="rdA"></span></div><div class="rdc"><button type="button" id="rdPv">⏮</button><button type="button" id="rdPl">⏯</button><button type="button" id="rdNx">⏭</button><a id="rdYt" target="_blank" rel="noopener">YouTube ↗</a></div>';
+rdW.innerHTML='<div class="rdh"><b id="rdTi"></b><span class="rdhb"><button type="button" id="rdM" aria-expanded="true">▁</button><button type="button" id="rdX">✕</button></span></div><div class="rdv"><div id="rdY"></div><p id="rdOff" hidden></p></div><div class="rdn" lang="he" dir="rtl"><b id="rdS"></b><span id="rdA"></span></div><div class="rdc"><button type="button" id="rdPv">⏮</button><button type="button" id="rdPl">⏯</button><button type="button" id="rdNx">⏭</button><a id="rdYt" target="_blank" rel="noopener">YouTube ↗</a></div>';
 document.body.append(rdW,rdB);
 function rdLang(){const u=RDU[L]||RDU.fr;rdB.title=u.open;rdB.setAttribute('aria-label',u.open);$('rdTi').textContent=u.title;$('rdX').setAttribute('aria-label',u.close);$('rdX').title=u.close;$('rdPv').setAttribute('aria-label',u.prev);$('rdNx').setAttribute('aria-label',u.next);$('rdPl').setAttribute('aria-label',u.play);$('rdYt').title=u.yt;$('rdOff').textContent=u.off;document.querySelectorAll('.mlr').forEach(b=>{b.title=u.here;b.setAttribute('aria-label',u.here+' : '+MUS[+b.dataset.rk][3])})}
 function rdShow(){const m=MUS[rdI];$('rdS').textContent=m[3];$('rdA').textContent=m[4];$('rdYt').href='https://www.youtube.com/watch?v='+m[5];document.querySelectorAll('.mlr').forEach(b=>b.setAttribute('aria-pressed',rdOn&&+b.dataset.rk===rdI))}
@@ -1612,6 +1627,60 @@ route();setLang(L);
 .mlr[aria-pressed=true]{background:var(--yel);border-color:var(--yel)}
 @media(max-width:640px){#rdB{bottom:calc(126px + env(safe-area-inset-bottom));width:50px;height:50px;font-size:24px}#rdW{bottom:calc(184px + env(safe-area-inset-bottom));inset-inline-end:12px;width:calc(100vw - 24px);max-width:340px}.rdv{height:200px}}
 </style>
+<style>
+.mnu{font:700 16px Assistant,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-inline-start:12px;margin-inline-end:auto}
+.mnu:focus-visible,.mnuX:focus-visible,#mnuF:focus-visible,#srB:focus-visible,.hoC:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.views:not(.open){display:none!important}
+.views.open{position:fixed!important;top:0!important;bottom:0!important;left:auto!important;right:auto!important;inset-inline-start:0!important;z-index:90!important;width:min(340px,86vw)!important;margin:0!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:2px!important;padding:10px 10px calc(16px + env(safe-area-inset-bottom))!important;background:var(--card)!important;border:0!important;box-shadow:0 0 40px rgba(0,0,0,.35)!important;overflow-y:auto!important;order:unset!important}
+.views.open a{justify-content:flex-start!important;font-size:17px!important;min-height:46px!important;padding:0 16px!important;white-space:normal!important;text-align:start!important;line-height:1.25!important;border-radius:12px!important;flex-shrink:0;letter-spacing:0!important;overflow:visible!important}
+.views.open a:hover{background:var(--line)}
+.views.open a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.mnuX{align-self:flex-end;flex-shrink:0;min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+#mnuK{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:89}
+#mnuF,#srB{position:fixed;top:calc(10px + env(safe-area-inset-top));z-index:45;min-width:46px;height:46px;border-radius:23px;border:2px solid var(--yel);background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:0 12px}
+#mnuF{inset-inline-start:10px}#srB{inset-inline-end:10px}
+@media(max-width:640px){body{padding-bottom:0!important}#rdB{bottom:calc(16px + env(safe-area-inset-bottom))!important}#rdW{bottom:calc(78px + env(safe-area-inset-bottom))!important}.mnu{margin-inline-start:8px;padding:0 14px}}
+.nhs{position:static!important;padding:6px 0!important;box-shadow:none!important}
+#emq,#nhq{min-height:42px!important;font-size:16px!important}
+nav.bar{position:static!important;padding:8px max(5vw,16px)!important}
+.hoP p{max-width:64ch;font-size:19px;line-height:1.6;margin:0 0 12px}
+.hoS{margin:28px 0 0;font-size:22px}
+.hoG{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:16px}
+.hoC{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.hoC:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.hoC img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0b2a6b}
+.hoC span{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.hoC b{font-size:18px;line-height:1.25}
+@media(max-width:640px){.hoG{gap:10px}.hoC{flex-direction:row;align-items:stretch}.hoC img{width:112px;aspect-ratio:auto;height:auto;min-height:100%;flex-shrink:0}.hoC span{padding:10px 12px}.hoC b{font-size:16px}.hoC small{font-size:14px}}.hoC small{font-size:15px;color:var(--mute);line-height:1.45}
+.rdhb{display:flex;gap:2px}
+#rdW.min .rdv{position:absolute!important;left:-9999px;width:240px;height:160px;opacity:0;pointer-events:none}
+#v-chan{padding-bottom:110px}
+body:has(#rdW:not([hidden])) #v-chan{padding-bottom:440px}
+body:has(#rdW.min:not([hidden])) #v-chan{padding-bottom:220px}
+@media(min-width:900px){body:has(#rdW:not([hidden])) #v-chan .ml{margin-inline-end:330px}body:has(#rdW:not([hidden])) #v-chan{padding-bottom:110px}}
+</style>
+<script>
+(()=>{const $=i=>document.getElementById(i);const b=$('mnuB'),n=$('mnuP');if(!b||!n)return;
+const x=document.createElement('button');x.type='button';x.className='mnuX';x.textContent='✕';n.prepend(x);
+const k=document.createElement('div');k.id='mnuK';k.hidden=true;document.body.appendChild(k);
+const f=document.createElement('button');f.type='button';f.id='mnuF';f.textContent='☰';f.hidden=true;f.setAttribute('aria-controls','mnuP');document.body.appendChild(f);
+const s=document.createElement('button');s.type='button';s.id='srB';s.textContent='🔍';s.hidden=true;document.body.appendChild(s);
+const op=()=>{n.classList.add('open');k.hidden=false;b.setAttribute('aria-expanded','true');f.setAttribute('aria-expanded','true');(n.querySelector('[aria-current]')||x).focus()};
+const cl=r=>{if(!n.classList.contains('open'))return;n.classList.remove('open');k.hidden=true;b.setAttribute('aria-expanded','false');f.setAttribute('aria-expanded','false');if(r)(f.hidden?b:f).focus()};
+b.addEventListener('click',op);f.addEventListener('click',op);x.addEventListener('click',()=>cl(1));k.addEventListener('click',()=>cl());
+n.addEventListener('click',e=>{if(e.target.closest('a'))cl()});addEventListener('keydown',e=>{if(e.key==='Escape')cl(1)});
+const cur=()=>{for(const id of ['emq','nhq','q','zq']){const i=$(id);if(i&&i.offsetParent!==null)return i}return null};
+let t=0;const chk=()=>{t=0;f.hidden=b.getBoundingClientRect().bottom>0;const i=cur();s.hidden=!(i&&i.getBoundingClientRect().bottom<0)};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(chk)},{passive:true});addEventListener('hashchange',()=>setTimeout(chk,80));
+s.addEventListener('click',()=>{const i=cur();if(!i)return;i.scrollIntoView({block:'center'});i.focus({preventScroll:true});setTimeout(chk,400)});
+const RM={fr:['Réduire la radio','Agrandir la radio'],he:['הקטנת הרדיו','הגדלת הרדיו'],en:['Minimise the radio','Expand the radio']};
+const w=$('rdW'),m=$('rdM');
+const ml=()=>{if(!m)return;const r=RM[L]||RM.fr,mi=w.classList.contains('min');m.textContent=mi?'▢':'▁';m.title=m.ariaLabel=r[mi?1:0];m.setAttribute('aria-expanded',String(!mi))};
+if(m)m.addEventListener('click',()=>{w.classList.toggle('min');ml()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.mlr')&&innerWidth<900){w.classList.add('min');ml()}});
+window._mnuLab=()=>{const T=HOMET[L]||HOMET.fr;f.title=T.menu;f.setAttribute('aria-label',T.menu);s.title=T.srch;s.setAttribute('aria-label',T.srch);x.setAttribute('aria-label',T.close);x.title=T.close;ml()};
+try{_mnuLab();drawHome()}catch(e){}})();
+</script>
 <div id="psr" hidden role="dialog" aria-modal="true"><div class="bar"><span id="psrT"></span><button type="button" id="psrX" aria-label="Fermer">✕</button></div><div class="tx" id="psrB"></div></div>
 </body>
 </html>
